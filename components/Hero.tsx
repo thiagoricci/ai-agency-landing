@@ -1,0 +1,87 @@
+'use client'
+
+import { motion } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
+import Link from 'next/link'
+import { Spotlight } from './ui/Spotlight'
+import { HeroTypewriter } from './HeroTypewriter'
+
+export function Hero() {
+  const shouldReduceMotion = useReducedMotion()
+
+  const containerVariants = shouldReduceMotion
+    ? {
+        hidden: { opacity: 0 },
+        visible: {
+          opacity: 1,
+          transition: { staggerChildren: 0.1 },
+        },
+      }
+    : {
+        hidden: { opacity: 0 },
+        visible: {
+          opacity: 1,
+          transition: { staggerChildren: 0.2 },
+        },
+      }
+
+  const itemVariants = shouldReduceMotion
+    ? {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1 },
+      }
+    : {
+        hidden: { opacity: 0, y: 20, filter: 'blur(10px)' },
+        visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
+      }
+
+  return (
+    <Spotlight className="relative min-h-screen flex flex-col justify-center items-center bg-[#030014] overflow-hidden">
+      {/* Grid Pattern Background */}
+      <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
+
+      <div className="relative z-10 max-w-4xl mx-auto text-center px-4">
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={containerVariants}
+        >
+          <motion.div
+            variants={itemVariants}
+            className="inline-block mb-4 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm"
+          >
+            <span className="text-xs font-mono text-purple-400">NEURAL INC.</span>
+          </motion.div>
+
+          <motion.div variants={itemVariants}>
+            <HeroTypewriter />
+          </motion.div>
+
+          <motion.div
+            variants={itemVariants}
+            className="mt-8 flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <Link href="/contact">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-8 py-3 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full font-semibold text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-shadow"
+              >
+                Get Started
+              </motion.button>
+            </Link>
+            <Link href="#how-we-work">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-8 py-3 glass rounded-full font-semibold text-white hover:bg-white/10 transition-colors"
+              >
+                Learn More
+              </motion.button>
+            </Link>
+          </motion.div>
+        </motion.div>
+      </div>
+    </Spotlight>
+  )
+}
