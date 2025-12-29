@@ -15,9 +15,9 @@ export default function ContactPage() {
         {/*
            2. The Transparent Spacer
            Allows the user to scroll "past" the content to see the fixed footer behind it.
-           Height must match the footer height (800px).
+           Height must match the footer height (responsive: 400px mobile, 600px tablet, 800px desktop).
         */}
-        <div className="h-[800px]" />
+        <div className="h-[400px] md:h-[600px] lg:h-[800px]" />
       </main>
 
       {/*

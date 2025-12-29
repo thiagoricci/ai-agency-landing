@@ -19,6 +19,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'AI Agency - Building Intelligent Digital Systems',
   description: 'Transforming businesses through neural networks and predictive interfaces. The future isn\'t just automated; it\'s understood.',
+  viewport: 'width=device-width, initial-scale=1, maximum-scale=5',
 }
 
 export default function RootLayout({

@@ -46,18 +46,18 @@ export const HeroTypewriter = () => {
 
   return (
     <div className="flex flex-col items-center justify-center text-center px-4">
-      <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white mb-4">
+      <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white mb-4">
         Build Systems that
       </h1>
 
-      <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight mb-6">
         <span className="inline bg-clip-text text-transparent bg-gradient-to-r from-violet-500 to-cyan-500 whitespace-nowrap">
           <motion.span className="inline">{displayText}</motion.span>
           <CursorBlinker />
         </span>
       </h2>
 
-      <p className="mt-6 text-lg text-zinc-400 max-w-2xl">
+      <p className="mt-6 text-sm sm:text-base md:text-lg text-zinc-400 max-w-2xl">
         We architect AI-powered automation systems that streamline operations and drive efficiency.
       </p>
     </div>
@@ -81,7 +81,7 @@ const CursorBlinker = () => {
         },
       }}
       animate="blinking"
-      className="inline-block h-10 w-[3px] translate-y-1 bg-cyan-400 ml-1"
+      className="inline-block h-6 sm:h-8 md:h-10 w-[3px] translate-y-1 bg-cyan-400 ml-1"
     />
   )
 }

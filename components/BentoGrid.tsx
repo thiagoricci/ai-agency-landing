@@ -30,7 +30,7 @@ const cards = [
   },
   {
     title: 'AI Automation',
-    description: 'Custom automation solutions that streamline workflows, reduce manual tasks, and improve efficiency.',
+    description: 'Custom automations that streamline workflows and boost efficiency.',
     col: 'col-span-1',
     bg: 'bg-gradient-to-br from-purple-900/20 to-purple-900/5',
     glowColor: 'purple' as const,
@@ -50,7 +50,7 @@ const cards = [
   },
   {
     title: 'Voice Agents',
-    description: 'Natural-sounding voice assistants that can handle calls, appointments, and customer inquiries.',
+    description: 'Natural voice assistants for calls, scheduling, and support.',
     col: 'col-span-1',
     bg: 'bg-gradient-to-br from-purple-900/20 to-purple-900/5',
     glowColor: 'green' as const,
@@ -101,24 +101,24 @@ export function BentoGrid() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section id="services" className="py-24 px-4 bg-[#030014]">
+    <section id="services" className="py-12 sm:py-16 md:py-24 px-4 bg-[#030014]">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-12 md:mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 sm:mb-3 md:mb-4">
             AI-Powered Solutions
           </h2>
-          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+          <p className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
             We build intelligent automation systems that eliminate manual work, streamline operations, and drive unprecedented efficiency.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
           {cards.map((card, i) => (
             <motion.div
               key={i}
@@ -131,15 +131,15 @@ export function BentoGrid() {
               <GlowCard
                 glowColor={card.glowColor}
                 customSize={true}
-                className="relative group overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-purple-900/20 to-purple-900/5 p-8"
+                className="relative group overflow-hidden rounded-xl sm:rounded-2xl md:rounded-3xl border border-white/10 bg-gradient-to-br from-purple-900/20 to-purple-900/5 p-4 sm:p-5 md:p-6 lg:p-8"
               >
                 {/* Hover Glow Effect */}
                 <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 <div className="relative z-10">
-                  <div className="mb-4">{card.icon}</div>
-                  <h3 className="text-2xl font-semibold text-white mb-2">{card.title}</h3>
-                  <p className="text-zinc-400">{card.description}</p>
+                  <div className="mb-2 sm:mb-3 md:mb-4">{card.icon}</div>
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-white mb-1.5 sm:mb-2">{card.title}</h3>
+                  <p className="text-zinc-400 text-xs sm:text-sm md:text-base">{card.description}</p>
                 </div>
               </GlowCard>
             </motion.div>

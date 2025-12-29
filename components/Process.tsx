@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useScroll, useTransform } from 'motion/react'
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import { useRef } from 'react'
 
 const steps = [
@@ -28,25 +28,26 @@ const steps = [
 
 export function Process() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const shouldReduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   })
 
   return (
-    <section id="how-we-work" ref={containerRef} className="py-24 px-4 bg-[#030014]">
+    <section id="how-we-work" ref={containerRef} className="py-12 sm:py-16 md:py-24 px-4 bg-[#030014]">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-12 md:mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 sm:mb-3 md:mb-4">
             How We Work
           </h2>
-          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+          <p className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
             A proven methodology for building AI-powered automation systems.
           </p>
         </motion.div>
@@ -67,22 +68,22 @@ export function Process() {
               <div
                 key={index}
                 ref={targetRef}
-                className="sticky top-32 mb-8"
+                className="sticky top-16 sm:top-20 md:top-32 mb-4 sm:mb-6 md:mb-8"
                 style={{ zIndex: index + 1 }}
               >
                 <motion.div
-                  style={{ scale, y, opacity }}
-                  className="glass rounded-3xl p-8 md:p-12"
+                  style={shouldReduceMotion ? { opacity: 1 } : { scale, y, opacity }}
+                  className="glass rounded-xl sm:rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-12"
                 >
-                  <div className="flex items-start gap-6">
-                    <span className="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+                  <div className="flex items-start gap-3 sm:gap-4 md:gap-6">
+                    <span className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 flex-shrink-0">
                       {step.number}
                     </span>
-                    <div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
+                    <div className="min-w-0">
+                      <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-white mb-1.5 sm:mb-2 md:mb-3">
                         {step.title}
                       </h3>
-                      <p className="text-zinc-400 text-lg">
+                      <p className="text-zinc-400 text-xs sm:text-sm md:text-base lg:text-lg">
                         {step.description}
                       </p>
                     </div>

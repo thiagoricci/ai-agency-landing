@@ -167,15 +167,15 @@ export function Navigation() {
         initial="hidden"
         animate="visible"
         variants={containerVariants}
-        className="fixed top-4 left-4 right-4 z-50 lg:hidden"
+        className="fixed top-2 sm:top-3 left-2 sm:left-3 right-2 sm:right-3 z-50 lg:hidden"
       >
-        <motion.div variants={itemVariants} className="glass-effect rounded-2xl px-4 py-3">
+        <motion.div variants={itemVariants} className="glass-effect rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3">
           <div className="flex items-center justify-between">
             {/* Logo + Brand Name */}
-            <Link href="/" className="flex items-center gap-3">
-              <Logo className="h-7 w-7" />
+            <Link href="/" className="flex items-center gap-2">
+              <Logo className="h-5 w-5 sm:h-6 sm:w-6" />
               <span
-                className="font-bold text-lg"
+                className="font-bold text-sm sm:text-base"
                 style={{
                   background: 'linear-gradient(90deg, #8b5cf6 0%, #06b6d4 100%)',
                   WebkitBackgroundClip: 'text',
@@ -190,8 +190,9 @@ export function Navigation() {
             {/* Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="relative w-8 h-8 flex flex-col items-center justify-center gap-1.5 text-white"
+              className="relative w-11 h-11 flex flex-col items-center justify-center gap-1.5 text-white rounded-lg hover:bg-white/10 transition-colors active:scale-95"
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
             >
               <span
                 className={`w-6 h-0.5 bg-white transition-all duration-300 ${
@@ -214,10 +215,10 @@ export function Navigation() {
           {/* Expandable Menu */}
           <div
             className={`overflow-hidden transition-all duration-300 ${
-              mobileMenuOpen ? 'max-h-64 mt-4' : 'max-h-0'
+              mobileMenuOpen ? 'max-h-96 sm:max-h-80 mt-3 sm:mt-4' : 'max-h-0'
             }`}
           >
-            <div className="flex flex-col gap-2 pt-2 border-t border-white/10">
+            <div className="flex flex-col gap-2 sm:gap-1 pt-3 border-t border-white/10">
               {navItems.map((item) => {
                 const Icon = item.icon
                 return (
@@ -225,17 +226,17 @@ export function Navigation() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all"
+                    className="flex items-center gap-3 px-4 py-4 sm:py-3 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-all active:scale-95 min-h-[52px]"
                   >
-                    <Icon className="w-5 h-5" />
-                    <span className="font-medium">{item.text}</span>
+                    <Icon className="w-5 h-5 flex-shrink-0" />
+                    <span className="font-medium text-base">{item.text}</span>
                   </Link>
                 )
               })}
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-2 bg-gradient-primary text-white font-semibold rounded-xl px-4 py-2.5 text-center shadow-glow-blue hover:shadow-glow-blue-lg transition-all"
+                className="mt-2 bg-gradient-primary text-white font-semibold rounded-xl px-4 py-4 sm:py-3.5 text-center shadow-glow-blue hover:shadow-glow-blue-lg transition-all active:scale-95 min-h-[52px] flex items-center justify-center"
               >
                 Get Started
               </Link>

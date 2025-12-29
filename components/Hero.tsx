@@ -40,7 +40,7 @@ export function Hero() {
       {/* Grid Pattern Background */}
       <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
 
-      <div className="relative z-10 max-w-4xl mx-auto text-center px-4">
+      <div className="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -48,9 +48,9 @@ export function Hero() {
         >
           <motion.div
             variants={itemVariants}
-            className="inline-block mb-4 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm"
+            className="inline-block mb-3 sm:mb-4 md:mb-6 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm"
           >
-            <span className="text-xs font-mono text-purple-400">NEURAL INC.</span>
+            <span className="text-[10px] sm:text-xs md:text-sm font-mono text-purple-400">NEURAL INC.</span>
           </motion.div>
 
           <motion.div variants={itemVariants}>
@@ -59,22 +59,22 @@ export function Hero() {
 
           <motion.div
             variants={itemVariants}
-            className="mt-8 flex flex-col sm:flex-row gap-4 justify-center"
+            className="mt-5 sm:mt-6 md:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center w-full sm:w-auto"
           >
-            <Link href="/contact">
+            <Link href="/contact" className="w-full sm:w-auto">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-8 py-3 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full font-semibold text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-shadow"
+                className="w-full sm:w-auto px-4 sm:px-5 md:px-6 lg:px-8 py-2.5 sm:py-3 md:py-3.5 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full font-semibold text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-shadow text-sm sm:text-base min-h-[44px]"
               >
                 Get Started
               </motion.button>
             </Link>
-            <Link href="#how-we-work">
+            <Link href="#how-we-work" className="w-full sm:w-auto">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-8 py-3 glass rounded-full font-semibold text-white hover:bg-white/10 transition-colors"
+                className="w-full sm:w-auto px-4 sm:px-5 md:px-6 lg:px-8 py-2.5 sm:py-3 md:py-3.5 glass rounded-full font-semibold text-white hover:bg-white/10 transition-colors text-sm sm:text-base min-h-[44px]"
               >
                 Learn More
               </motion.button>

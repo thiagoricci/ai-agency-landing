@@ -33,7 +33,7 @@ const TextLine = ({ children }: { children: string }) => {
     <motion.p
       ref={ref}
       style={{ opacity, filter: blur, scale }}
-      className="text-4xl md:text-6xl font-bold text-white py-16 transition-colors"
+      className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white py-16 transition-colors"
     >
       {children}
     </motion.p>
@@ -62,7 +62,7 @@ export function ScrollReveal() {
       </div>
       
       {/* Visual Cue: Scroll Indicator */}
-      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 text-zinc-500 text-sm font-mono animate-pulse">
+      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 text-zinc-500 text-xs sm:text-sm font-mono animate-pulse">
         SCROLL TO READ
       </div>
     </section>
