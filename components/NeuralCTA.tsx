@@ -94,12 +94,12 @@ const MagneticButton = ({ mouseX, mouseY, isHovered, shouldReduceMotion }: any) 
     const transformY = useTransform(y, (val) => (shouldReduceMotion ? 0 : (isHovered ? val * 0.2 : 0)));
 
     return (
-        <Link href="/contact" className="w-full sm:w-auto">
+        <Link href="/contact" className="w-auto max-w-[200px] sm:w-auto mx-auto">
             <motion.button
                 style={{ x: transformX, y: transformY }}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
-                className="group relative flex items-center justify-center rounded-full bg-white px-5 sm:px-6 md:px-8 py-3 sm:py-3.5 font-bold text-black transition-colors hover:bg-zinc-200 w-full sm:w-auto text-sm sm:text-base min-h-[44px]"
+                className="group relative flex items-center justify-center rounded-full bg-white px-5 sm:px-6 md:px-8 py-3 sm:py-3.5 font-bold text-black transition-colors hover:bg-zinc-200 text-sm sm:text-base min-h-[44px]"
             >
                 <span className="relative z-10 flex items-center gap-2">
                     Get Started

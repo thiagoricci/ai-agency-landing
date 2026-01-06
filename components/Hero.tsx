@@ -61,20 +61,20 @@ export function Hero() {
             variants={itemVariants}
             className="mt-5 sm:mt-6 md:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center w-full sm:w-auto"
           >
-            <Link href="/contact" className="w-full sm:w-auto">
+            <Link href="/contact" className="w-auto max-w-[200px] sm:w-auto mx-auto sm:mx-0">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto px-4 sm:px-5 md:px-6 lg:px-8 py-2.5 sm:py-3 md:py-3.5 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full font-semibold text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-shadow text-sm sm:text-base min-h-[44px]"
+                className="w-full px-4 sm:px-5 md:px-6 lg:px-8 py-2.5 sm:py-3 md:py-3.5 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full font-semibold text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-shadow text-sm sm:text-base min-h-[44px]"
               >
                 Get Started
               </motion.button>
             </Link>
-            <Link href="#how-we-work" className="w-full sm:w-auto">
+            <Link href="#how-we-work" className="w-auto max-w-[200px] sm:w-auto mx-auto sm:mx-0">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto px-4 sm:px-5 md:px-6 lg:px-8 py-2.5 sm:py-3 md:py-3.5 glass rounded-full font-semibold text-white hover:bg-white/10 transition-colors text-sm sm:text-base min-h-[44px]"
+                className="w-full px-4 sm:px-5 md:px-6 lg:px-8 py-2.5 sm:py-3 md:py-3.5 glass rounded-full font-semibold text-white hover:bg-white/10 transition-colors text-sm sm:text-base min-h-[44px]"
               >
                 Learn More
               </motion.button>
